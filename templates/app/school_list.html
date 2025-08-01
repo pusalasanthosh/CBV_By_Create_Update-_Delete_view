@@ -1,0 +1,15 @@
+{% extends 'app/dummy.html' %}
+{% block title %}
+    <title>List View</title>
+{% endblock %}
+
+{% block body_block %}
+   <i>
+     <center>
+        <h1>This is school List Page</h1>
+        {% for sco in schools %}
+            <a href="{{sco.pk}}"><h3>{{sco.scname}}</h3></a>
+        {% endfor %}
+     </center>
+   </i>
+{% endblock %}

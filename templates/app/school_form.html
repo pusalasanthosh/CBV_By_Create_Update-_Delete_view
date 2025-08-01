@@ -1,0 +1,34 @@
+{% extends 'app/dummy.html' %}
+{% block title %}
+    <title>School Create</title>
+{% endblock %}
+
+{% block body_block %}
+    <i>
+        <center>
+            {% if form.instance.pk %}
+              <h1>School Update Form</h1>  
+            {% else %} 
+              <h1>School Create Form</h1>  
+            {% endif %}
+       
+        <form method="POST">
+            {% csrf_token %}
+                {{ form.as_p }}
+            {% if form.instance.pk %}
+              <input type="submit" value="Update" class="btn btn-primary mt-3">
+              <a href="{% url 'SchoolDelete' pk=form.instance.pk %}" class="btn btn-danger mt-3">Delete</a>  
+            {% else %} 
+              <input type="submit" value="Create" class="btn btn-primary mt-3">  
+            {% endif %}    
+            
+        </form>
+    </center>
+    </i>
+{% endblock %}
+
+<!-- note:link:https://chatgpt.com/share/687a869b-14d8-8003-8c9c-ed1675db77f7
+
+✅instance = actual object
+✅form.instance.pk = that object’s primary key 
+-->

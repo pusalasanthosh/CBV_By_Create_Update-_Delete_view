@@ -1,0 +1,20 @@
+{% extends 'app/dummy.html' %}
+{% block title %}
+    <title>Delete View</title>
+{% endblock %}
+
+{% block body_block %}
+   <i>
+     <center>
+        <h1>Delete</h1>
+        <h3>Are you sure you want to delete the school "{{schoolobject.scname}}"? All of the following related items will be deleted:</h3>
+
+        <form  method="POST">
+            {% csrf_token %}
+            <input type="submit" value="Yes,I'm sure" class="btn btn-danger mt-3">
+            <a href="{% url 'SchoolUpdate' pk=schoolobject.pk %}" class="btn btn-primary mt-3">No,take me back</a>
+        </form>
+        
+     </center>
+   </i>
+{% endblock %}
